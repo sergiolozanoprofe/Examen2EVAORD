@@ -1,5 +1,6 @@
 package es.iesquevedo.service;
 
+import es.iesquevedo.dao.VideojuegoRepositoryImpl;
 import es.iesquevedo.modelo.Videojuego;
 import es.iesquevedo.dao.VideojuegoRepository;
 
@@ -10,7 +11,7 @@ public class VideojuegoService {
     private final VideojuegoRepository repositorio;
 
     public VideojuegoService() {
-        this.repositorio = new VideojuegoRepository();
+        this.repositorio = new VideojuegoRepositoryImpl();
     }
 
     public List<Videojuego> obtenerTodos() {

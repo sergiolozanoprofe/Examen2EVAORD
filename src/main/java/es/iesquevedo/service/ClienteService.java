@@ -1,5 +1,6 @@
 package es.iesquevedo.service;
 
+import es.iesquevedo.dao.ClienteRepositoryImpl;
 import es.iesquevedo.modelo.Cliente;
 import es.iesquevedo.dao.ClienteRepository;
 
@@ -10,7 +11,7 @@ public class ClienteService {
     private final ClienteRepository repositorio;
 
     public ClienteService() {
-        this.repositorio = new ClienteRepository();
+        this.repositorio = new ClienteRepositoryImpl();
     }
 
     public List<Cliente> obtenerTodos() {

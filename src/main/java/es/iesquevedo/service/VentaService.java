@@ -1,11 +1,9 @@
 package es.iesquevedo.service;
 
+import es.iesquevedo.dao.*;
 import es.iesquevedo.modelo.Venta;
 import es.iesquevedo.modelo.Videojuego;
 import es.iesquevedo.modelo.Cliente;
-import es.iesquevedo.dao.VentaRepository;
-import es.iesquevedo.dao.VideojuegoRepository;
-import es.iesquevedo.dao.ClienteRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,9 +14,9 @@ public class VentaService {
     private final ClienteRepository repositorioClientes;
 
     public VentaService() {
-        this.repositorioVentas = new VentaRepository();
-        this.repositorioVideojuegos = new VideojuegoRepository();
-        this.repositorioClientes = new ClienteRepository();
+        this.repositorioVentas = new VentaRepositoryImpl();
+        this.repositorioVideojuegos = new VideojuegoRepositoryImpl();
+        this.repositorioClientes = new ClienteRepositoryImpl();
     }
 
     public List<Venta> obtenerTodas() {
