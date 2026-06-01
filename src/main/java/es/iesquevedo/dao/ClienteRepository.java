@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class ClienteRepository {
+public class ClienteRepository implements ClienteRepositoryInterface {
     private final Path archivoClientes;
     private final Type tipoLista = new TypeToken<List<Cliente>>(){}.getType();
     private List<Cliente> clientes = new ArrayList<>();
@@ -22,33 +22,7 @@ public class ClienteRepository {
         cargarDatos();
     }
 
-    private void cargarDatos() {
-        try {
-            if (Files.notExists(archivoClientes.getParent())) {
-                Files.createDirectories(archivoClientes.getParent());
-            }
-            if (Files.notExists(archivoClientes)) {
-                Files.writeString(archivoClientes, "[]");
-            }
-            String contenidoJson = Files.readString(archivoClientes);
-            List<Cliente> listaCargada = GsonFactory.getGson().fromJson(contenidoJson, tipoLista);
-            if (listaCargada != null) {
-                clientes = listaCargada;
-            }
-        } catch (IOException error) {
-            System.err.println("Error al cargar clientes: " + error.getMessage());
-        }
-    }
-
-    private void guardarDatos() {
-        try {
-            String jsonClientes = GsonFactory.getGson().toJson(clientes, tipoLista);
-            Files.writeString(archivoClientes, jsonClientes);
-        } catch (IOException error) {
-            System.err.println("Error al guardar clientes: " + error.getMessage());
-        }
-    }
-
+    @Override
     public List<Cliente> obtenerTodos() {
         cargarDatos();
         List<Cliente> resultado = new ArrayList<>();
@@ -58,6 +32,7 @@ public class ClienteRepository {
         return resultado;
     }
 
+    @Override
     public Optional<Cliente> buscarPorCodigo(String codigo) {
         cargarDatos();
         for (Cliente c : clientes) {
@@ -68,6 +43,7 @@ public class ClienteRepository {
         return Optional.empty();
     }
 
+    @Override
     public boolean insertar(Cliente nuevoCliente) {
         cargarDatos();
         Optional<Cliente> existente = buscarPorCodigo(nuevoCliente.getCodigo());
@@ -79,6 +55,7 @@ public class ClienteRepository {
         return true;
     }
 
+    @Override
     public boolean eliminarPorCodigo(String codigo) {
         cargarDatos();
         boolean eliminado = false;

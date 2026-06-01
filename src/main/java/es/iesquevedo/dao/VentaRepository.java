@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class VentaRepository {
+public class VentaRepository implements VentaRepositoryInterface {
     private final Path archivoVentas;
     private final Type tipoLista = new TypeToken<List<Venta>>(){}.getType();
     private List<Venta> ventas = new ArrayList<>();
@@ -22,33 +22,7 @@ public class VentaRepository {
         cargarDatos();
     }
 
-    private void cargarDatos() {
-        try {
-            if (Files.notExists(archivoVentas.getParent())) {
-                Files.createDirectories(archivoVentas.getParent());
-            }
-            if (Files.notExists(archivoVentas)) {
-                Files.writeString(archivoVentas, "[]");
-            }
-            String contenidoJson = Files.readString(archivoVentas);
-            List<Venta> listaCargada = GsonFactory.getGson().fromJson(contenidoJson, tipoLista);
-            if (listaCargada != null) {
-                ventas = listaCargada;
-            }
-        } catch (IOException error) {
-            System.err.println("Error al cargar ventas: " + error.getMessage());
-        }
-    }
-
-    private void guardarDatos() {
-        try {
-            String jsonVentas = GsonFactory.getGson().toJson(ventas, tipoLista);
-            Files.writeString(archivoVentas, jsonVentas);
-        } catch (IOException error) {
-            System.err.println("Error al guardar ventas: " + error.getMessage());
-        }
-    }
-
+    @Override
     public List<Venta> obtenerTodas() {
         cargarDatos();
         List<Venta> resultado = new ArrayList<>();
@@ -58,6 +32,7 @@ public class VentaRepository {
         return resultado;
     }
 
+    @Override
     public Optional<Venta> buscarPorNumero(String numeroVenta) {
         cargarDatos();
         for (Venta v : ventas) {
@@ -68,6 +43,7 @@ public class VentaRepository {
         return Optional.empty();
     }
 
+    @Override
     public boolean insertar(Venta nuevaVenta) {
         cargarDatos();
         Optional<Venta> existente = buscarPorNumero(nuevaVenta.getNumeroVenta());
@@ -79,6 +55,7 @@ public class VentaRepository {
         return true;
     }
 
+    @Override
     public boolean eliminarPorNumero(String numeroVenta) {
         cargarDatos();
         boolean eliminado = false;

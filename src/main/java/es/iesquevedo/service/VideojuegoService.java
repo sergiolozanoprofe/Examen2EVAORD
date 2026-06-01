@@ -6,21 +6,24 @@ import es.iesquevedo.dao.VideojuegoRepository;
 import java.util.List;
 import java.util.Optional;
 
-public class VideojuegoService {
+public class VideojuegoService implements VideojuegoServiceInterface {
     private final VideojuegoRepository repositorio;
 
     public VideojuegoService() {
         this.repositorio = new VideojuegoRepository();
     }
 
+    @Override
     public List<Videojuego> obtenerTodos() {
         return repositorio.obtenerTodos();
     }
 
+    @Override
     public Optional<Videojuego> buscarPorCodigo(String codigo) {
         return repositorio.buscarPorCodigo(codigo);
     }
 
+    @Override
     public boolean agregarVideojuego(Videojuego videojuego) {
         if (videojuego.getCodigo() == null || videojuego.getCodigo().isBlank()) {
             return false;
@@ -34,10 +37,12 @@ public class VideojuegoService {
         return repositorio.insertar(videojuego);
     }
 
+    @Override
     public boolean eliminarVideojuego(String codigo) {
         return repositorio.eliminarPorCodigo(codigo);
     }
 
+    @Override
     public void actualizarVideojuego(Videojuego videojuego) {
         repositorio.modificar(videojuego);
     }
