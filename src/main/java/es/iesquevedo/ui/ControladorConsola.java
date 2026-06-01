@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.UUID;
 
-public class ControladorConsola {
+public class ControladorConsola implements ControladorConsolaInterface {
     private final Scanner entrada;
     private final VideojuegoService servicioVideojuegos;
     private final ClienteService servicioClientes;
@@ -25,6 +25,7 @@ public class ControladorConsola {
         this.servicioVentas = new VentaService();
     }
 
+    @Override
     public void menuVideojuegos() {
         System.out.println("\n--- Gestión de Videojuegos ---");
         System.out.println("1) Agregar videojuego");
@@ -43,6 +44,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void agregarVideojuego() {
         System.out.print("Título del juego: ");
         String titulo = entrada.nextLine().trim();
@@ -70,6 +72,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void eliminarVideojuego() {
         System.out.print("Código del videojuego a eliminar: ");
         String codigo = entrada.nextLine().trim();
@@ -80,6 +83,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void mostrarCatalogo() {
         List<Videojuego> catalogo = servicioVideojuegos.obtenerTodos();
         if (catalogo.isEmpty()) {
@@ -91,6 +95,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void menuClientes() {
         System.out.println("\n--- Gestión de Clientes ---");
         System.out.println("1) Registrar cliente");
@@ -109,6 +114,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void registrarCliente() {
         System.out.print("Nombre completo: ");
         String nombre = entrada.nextLine().trim();
@@ -126,6 +132,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void eliminarCliente() {
         System.out.print("Código del cliente a eliminar: ");
         String codigo = entrada.nextLine().trim();
@@ -136,6 +143,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void mostrarClientes() {
         List<Cliente> clientes = servicioClientes.obtenerTodos();
         if (clientes.isEmpty()) {
@@ -147,6 +155,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void menuVentas() {
         System.out.println("\n--- Gestión de Ventas ---");
         System.out.println("1) Realizar venta");
@@ -165,6 +174,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void realizarVenta() {
         System.out.print("Código del videojuego: ");
         String codigoJuego = entrada.nextLine().trim();
@@ -206,6 +216,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void cancelarVenta() {
         System.out.print("Número de venta a cancelar: ");
         String numeroVenta = entrada.nextLine().trim();
@@ -216,6 +227,7 @@ public class ControladorConsola {
         }
     }
 
+    @Override
     public void mostrarVentas() {
         List<Venta> ventas = servicioVentas.obtenerTodas();
         if (ventas.isEmpty()) {
