@@ -1,5 +1,6 @@
 package es.iesquevedo;
 
+import es.iesquevedo.service.ClienteService;
 import es.iesquevedo.ui.ControladorConsola;
 
 import java.util.Scanner;
