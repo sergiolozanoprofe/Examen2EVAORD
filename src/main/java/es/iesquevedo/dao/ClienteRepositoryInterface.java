@@ -10,6 +10,11 @@ import java.util.Optional;
 
 public interface ClienteRepositoryInterface {
     default void cargarDatos() {
+
+    }
+
+    default void guardarDatos() {
+
     }
 
     List<Cliente> obtenerTodos();
