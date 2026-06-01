@@ -1,12 +1,22 @@
 package es.iesquevedo;
 
+import es.iesquevedo.dao.*;
+import es.iesquevedo.service.*;
 import es.iesquevedo.ui.ControladorConsola;
 
 import java.util.Scanner;
 
 public class Main {
     private static final Scanner entrada = new Scanner(System.in);
-    private static final ControladorConsola controlador = new ControladorConsola(entrada);
+    private static final ClienteRepository clienteRepository = new ClienteRepositoryImpl();
+    private static final VentaRepository ventaRepository = new VentaRepositoryImpl();
+    private static final VideojuegoRepository videojuegoRepository = new VideojuegoRepositoryImpl();
+
+    private static final VideojuegoService servicioVideoJuego = new VideojuegoServiceImpl(videojuegoRepository);
+    private static final ClienteService servicioClientes = new ClienteServiceImpl(clienteRepository);
+    private static final VentaService servicioVentas = new VentaServiceImpl(ventaRepository,videojuegoRepository,clienteRepository);
+    private static final ControladorConsola controlador = new ControladorConsola(entrada,servicioVideoJuego,servicioClientes,servicioVentas);
+
 
     public static void main(String[] args) {
         boolean ejecutando = true;
