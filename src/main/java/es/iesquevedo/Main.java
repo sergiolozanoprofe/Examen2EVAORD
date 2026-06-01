@@ -1,12 +1,29 @@
 package es.iesquevedo;
 
+import es.iesquevedo.dao.ClienteRepository;
+import es.iesquevedo.dao.VentaRepository;
+import es.iesquevedo.dao.VideojuegoRepository;
+import es.iesquevedo.modelo.Cliente;
+import es.iesquevedo.service.ClienteService;
+import es.iesquevedo.service.VentaService;
+import es.iesquevedo.service.VideojuegoService;
 import es.iesquevedo.ui.ControladorConsola;
+import org.jboss.weld.Container;
+import org.jboss.weld.environment.se.Weld;
+import org.jboss.weld.environment.se.WeldContainer;
 
 import java.util.Scanner;
 
 public class Main {
+
     private static final Scanner entrada = new Scanner(System.in);
-    private static final ControladorConsola controlador = new ControladorConsola(entrada);
+    private static final ClienteRepository clienteRepository = new ClienteRepository();
+    private static final VentaRepository ventaRepository = new VentaRepository();
+    private static final VideojuegoRepository videojuegoRepository = new VideojuegoRepository();
+    private static final ClienteService clienteService = new ClienteService(clienteRepository);
+    private static final VentaService ventaService = new VentaService(ventaRepository, videojuegoRepository, clienteRepository);
+    private static final VideojuegoService videojuegoService = new VideojuegoService(videojuegoRepository);
+    private static final ControladorConsola controlador = new ControladorConsola(entrada, videojuegoService, clienteService, ventaService);
 
     public static void main(String[] args) {
         boolean ejecutando = true;
