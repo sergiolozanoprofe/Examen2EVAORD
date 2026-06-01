@@ -3,13 +3,15 @@ package es.iesquevedo.service;
 
 import es.iesquevedo.modelo.Cliente;
 import es.iesquevedo.dao.ClienteRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
-
+@ApplicationScoped
 public class ClienteServiceImpl implements ClienteService {
     private final ClienteRepository repositorio;
-
+    @Inject
     public ClienteServiceImpl(ClienteRepository clienteRepository) {
         this.repositorio = clienteRepository;
     }
