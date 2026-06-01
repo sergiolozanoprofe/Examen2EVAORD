@@ -3,13 +3,17 @@ package es.iesquevedo.service;
 import es.iesquevedo.dao.VideojuegoRepositoryImpl;
 import es.iesquevedo.modelo.Videojuego;
 import es.iesquevedo.dao.VideojuegoRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class VideojuegoServiceImpl implements VideojuegoService {
     private final VideojuegoRepository repositorio;
 
+    @Inject
     public VideojuegoServiceImpl(VideojuegoRepository repositorio) {
         this.repositorio = repositorio;
     }

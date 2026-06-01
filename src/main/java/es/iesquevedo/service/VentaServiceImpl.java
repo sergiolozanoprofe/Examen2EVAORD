@@ -4,15 +4,19 @@ import es.iesquevedo.dao.*;
 import es.iesquevedo.modelo.Venta;
 import es.iesquevedo.modelo.Videojuego;
 import es.iesquevedo.modelo.Cliente;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class VentaServiceImpl implements VentaService {
     private final VentaRepository repositorioVentas;
     private final VideojuegoRepository repositorioVideojuegos;
     private final ClienteRepository repositorioClientes;
 
+    @Inject
     public VentaServiceImpl(VentaRepository repositorioVentas, VideojuegoRepository repositorioVideojuegos, ClienteRepository repositorioClientes) {
         this.repositorioVentas = repositorioVentas;
         this.repositorioVideojuegos = repositorioVideojuegos;

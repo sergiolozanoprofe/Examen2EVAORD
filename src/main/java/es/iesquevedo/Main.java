@@ -3,20 +3,27 @@ package es.iesquevedo;
 import es.iesquevedo.dao.*;
 import es.iesquevedo.service.*;
 import es.iesquevedo.ui.ControladorConsola;
+import org.jboss.weld.environment.se.Weld;
+import org.jboss.weld.environment.se.WeldContainer;
 
 import java.util.Scanner;
 
 public class Main {
-    private static final Scanner entrada = new Scanner(System.in);
-    private static final ClienteRepository ClienteRepository = new ClienteRepositoryImpl();
-    private static VentaRepository VentaRepository = new VentaRepositoryImpl();
-    private static VideojuegoRepository VideojuegoRepository = new VideojuegoRepositoryImpl();
-    private static final ClienteService servicioClientes = new ClienteServiceImpl(ClienteRepository);
-    private static final VentaService servicioVentas = new VentaServiceImpl(VentaRepository, VideojuegoRepository, ClienteRepository);
-    private static final VideojuegoService servicioVideojuegos = new VideojuegoServiceImpl(VideojuegoRepository);
-    private static final ControladorConsola controlador = new ControladorConsola(entrada,servicioClientes,servicioVentas,servicioVideojuegos);
+//    private static final Scanner entrada = new Scanner(System.in);
+//    private static final ClienteRepository ClienteRepository = new ClienteRepositoryImpl();
+//    private static VentaRepository VentaRepository = new VentaRepositoryImpl();
+//    private static VideojuegoRepository VideojuegoRepository = new VideojuegoRepositoryImpl();
+//    private static final ClienteService servicioClientes = new ClienteServiceImpl(ClienteRepository);
+//    private static final VentaService servicioVentas = new VentaServiceImpl(VentaRepository, VideojuegoRepository, ClienteRepository);
+//    private static final VideojuegoService servicioVideojuegos = new VideojuegoServiceImpl(VideojuegoRepository);
+//    private static final ControladorConsola controlador = new ControladorConsola(entrada,servicioClientes,servicioVentas,servicioVideojuegos);
 
     public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
+        WeldContainer container = new Weld().initialize();
+        ControladorConsola controlador = container.select(ControladorConsola.class).get();
+
         boolean ejecutando = true;
         while (ejecutando) {
             System.out.println("\n=== Tienda de Videojuegos ===");

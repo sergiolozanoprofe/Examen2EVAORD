@@ -1,6 +1,8 @@
 package es.iesquevedo.util;
 
 import com.google.gson.*;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
 
 import java.lang.reflect.Type;
 import java.time.LocalDate;
